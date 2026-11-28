@@ -17,19 +17,22 @@ else
   #_CHAR="☁ "
   if [ "$UNAME" = "Darwin" ]; then
     # macOS
-    _CHAR=""
+    _CHAR=" "
   elif [ "$USER" = "pi" ]; then
     # Raspberry Pi
-    _CHAR="🍓"
+    _CHAR="🍓 "
   elif [ "$HOSTNAME" = "quick" ]; then
     # Personal workstation:
-    _CHAR="🐟"
+    _CHAR="🐟 "
   elif [ "$HOSTNAME" = "web-nuc" ]; then
     # Personal server:
-    _CHAR="☢ "
+    _CHAR="☢  "
   elif [ "$HOSTNAME" = "penguin" ]; then
     # ChromeOS
-    _CHAR="💻"
+    _CHAR="💻 "
+  elif [ "$HOSTNAME" = "slow" ]; then
+    # Shared workstation:
+    _CHAR="🐢 "
   else
     # Default:
     _CHAR="$ "
