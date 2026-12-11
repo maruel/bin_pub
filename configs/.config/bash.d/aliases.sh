@@ -18,9 +18,9 @@ alias s='if tmux has; then tmux -2 attach -d; else tmux -2; fi'
 # 'll' is not on mac and cygwin by default, and the default time format used
 # is an abomination.
 if [ "$UNAME" = "Darwin" ]; then
-  alias ll='ls -la -D %Y-%m-%d:%H:%M:%S'
+	alias ll='ls -la -D %Y-%m-%d:%H:%M:%S'
 else
-  alias ll='ls -la --time-style=long-iso'
+	alias ll='ls -la --time-style=long-iso'
 fi
 alias lsd='ll | grep "^d"'
 alias lsf='ll | grep -v "^d"'
@@ -41,10 +41,10 @@ alias m='echo -e "\x1b[3;0;0t\x1b[8;500;500t"'
 
 # Want color and / or @ at end of directory/symlink.
 if [ "$UNAME" = "Darwin" ]; then
-  alias ls='ls -F'
-  export CLICOLOR=1
+	alias ls='ls -F'
+	export CLICOLOR=1
 else
-  alias ls='ls -F --color=tty'
+	alias ls='ls -F --color=tty'
 fi
 
 # Neovim doesn't provide a vimdiff binary, alias it.
@@ -54,7 +54,9 @@ alias vimdiff='nvim -d'
 alias bell='echo -en "\a"'
 
 # Resident memory is always the issue.
-alias top='top -o RES'
+if [ "$UNAME" = "Linux" ]; then
+	alias top='top -o RES'
+fi
 
 # agy will use keyring when available. When it does, it deletes the local token file. This is a problem when
 # using containers.
