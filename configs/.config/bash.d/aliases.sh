@@ -60,4 +60,4 @@ fi
 
 # agy will use keyring when available. When it does, it deletes the local token file. This is a problem when
 # using containers.
-alias agy='SSH_CONNECTION="127.0.0.1 0 127.0.0.1 0" agy'
+alias agy='AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 agy'
